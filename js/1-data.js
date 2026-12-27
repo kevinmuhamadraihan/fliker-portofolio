@@ -8,6 +8,14 @@ const TIM = [
  {key:'k',ini:'KE',gaya:'KEvin',nama:'Kevin',lengkap:'Kevin Muhamad Raihan', role:'Frontend & Motion Designer',c:'#ffc857',baju:'#2c2c31',kulit:'#c98a5e',foto:'',github:'https://github.com/kevinmuhamadraihan',linkedin:null,instagram:'https://www.instagram.com/vin______w_w',email:'kevinmuhamadr@gmail.com',desk:'Menyusun tampilan web dengan HTML dan CSS, lalu menghidupkannya dengan motion graphics.',ahli:['Desain logo','HTML','CSS','Git dan GitHub','Video editing','Motion graphics','After Effects','Alight Motion']},
  {key:'r',ini:'R',gaya:'Rega',nama:'Rega',lengkap:'Eidgarre',  role:'Photo & Video Creator', c:'#62d2ff',baju:'#2c2c31',kulit:'#b57749',foto:'',github:'https://github.com/regaaidil14',linkedin:null,instagram:'https://www.instagram.com/eidgarre._',email:'regaakbaraidil@gmail.com',desk:'Menangkap momen lewat foto dan video, lalu merapikannya dengan Photoshop dan CapCut.',ahli:['HTML','CSS','Photoshop','Fotografi','Videografi','CapCut']}
 ];
+const ARTI = [ // huruf, kata, arti, warna
+ ['F','Focus','Fokus pada tujuan','#b9a2ff'],
+ ['L','Leadership','Jiwa kepemimpinan','#ff8fbd'],
+ ['I','Integrity','Kejujuran dan integritas','#ff8fbd'],
+ ['K','Kreativitas','Daya cipta dan ide baru','#ffc857'],
+ ['E','Energy','Semangat dan energi','#ffc857'],
+ ['R','Respect','Saling menghargai','#62d2ff']
+];
 const NILAI = [
  [['Ctrl','S'],'Rapi sejak awal','Setiap perubahan dicatat, jadi siapa pun bisa melanjutkan.'],
  [['Ctrl','Z'],'Berani mencoba','Salah itu wajar, asal cepat diakui dan diperbaiki.'],

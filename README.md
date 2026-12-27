@@ -1,4 +1,6 @@
-# FLIKER, website portofolio tim
+# FLIKER, The Solid Team
+
+Website portofolio tim. Together We Rise, Together We Shine.
 
 Fatih, LuthfI, KEvin, Rega.
 
@@ -13,10 +15,11 @@ Hampir semua isi ada di `js/1-data.js`:
 - `KONTAK`: email, Instagram, LinkedIn, dan GitHub tim. Email ditulis biasa, sisanya link lengkap.
 - `FOTO_BERSAMA`: misalnya `'img/bersama.jpg'`. Kosong berarti ilustrasi.
 - `TIM`: nama, peran, deskripsi, keahlian, foto, dan link tiap anggota. Link `null` tidak ditampilkan, link `''` tampil sebagai "menyusul".
+- `ARTI`: huruf, kata, dan arti nama FLIKER.
 - `SKILL` dan `CUPLIKAN`: tombol di Our skills dan kode yang muncul saat ditekan.
 - `PROYEK`: daftar proyek. `jenis` berisi `Kolaborasi` atau `Individu`, `oleh` berisi nama anggota. Screenshot ditulis di `img`, misalnya `[['img/foto.jpg','keterangan']]`.
 
-Teks About us dan judul halaman ada di `index.html`.
+Tagline, teks About us, dan judul halaman ada di `index.html`.
 
 ## Isi folder
 

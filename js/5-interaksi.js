@@ -25,6 +25,11 @@ const tulis=b=>{const s=CUPLIKAN[b.textContent]||b.textContent;clearInterval(tt)
 el('rows').addEventListener('click',e=>{const b=e.target.closest('.cap');if(b){sentuh=performance.now();tulis(b);bunyi()}});tulis(tk[0]);
 let ab=0;hidup(el('rows'),t=>{if(t-ab>2.8){ab=t;if(performance.now()-sentuh>9000||!sentuh)tulis(tk[Math.random()*tk.length|0])}});
 
+/* huruf FLIKER menyala bergantian seperti lampu neon */
+const ah=[...document.querySelectorAll('#arti li')];let an=-1,at=-9,adiam=-9;const nyalakan=n=>{an=n;ah.forEach((x,i)=>x.classList.toggle('on',i===n));if(!calm)ah[n].firstElementChild.animate([.2,1,.3,.9,.15,1].map(o=>({opacity:o})),{duration:380,easing:'steps(1)'})};
+hidup(el('arti'),t=>{if(t-at>1.5&&t-adiam>4){at=t;nyalakan((an+1)%ah.length)}});el('arti').addEventListener('pointerover',e=>{const n=ah.indexOf(e.target.closest('li'));if(n>=0&&n!==an){adiam=performance.now()/1000;nyalakan(n)}});el('arti').addEventListener('click',e=>{const n=ah.indexOf(e.target.closest('li'));if(n>=0){adiam=performance.now()/1000;nyalakan(n);bunyi()}});
+if(calm)ah.forEach(x=>x.classList.add('on'));
+
 /* judul yang didekripsi saat muncul */
 if(!calm)document.querySelectorAll('h2').forEach(h=>{const n=h.querySelector('span')||h,s=n.textContent;h.setAttribute('aria-label',s);sekali(h,()=>{h.style.height=h.offsetHeight+'px';let f=0;const q=setInterval(()=>{f++;n.textContent=[...s].map((c,i)=>c===' '||i<f/1.6?c:'{}<>/=;#&$'[Math.random()*10|0]).join('');if(f/1.6>=s.length){clearInterval(q);h.style.height=''}},38)})});
 
@@ -56,10 +61,11 @@ const out=el('tout'),tin=el('tin'),his=[];let hi=0;
 const cetak=(s,c)=>{const p=document.createElement('div');p.textContent=s;if(c)p.style.color=c;out.append(p);out.scrollTop=out.scrollHeight;return p};
 const cari=(L,n)=>L.find(x=>[x.nama,x.lengkap||x.nama].some(y=>y.toLowerCase().replace(/\s/g,'').startsWith(n.replace(/[\s.]|txt/g,'')))),BAG={home:'home',about:'about',tim:'team',team:'team',skill:'skills',skills:'skills',proyek:'projects',projects:'projects',kontak:'contact',contact:'contact'};
 const CMD={
- help:()=>cetak('whoami          siapa kami\nls              isi folder ini\ncat <nama>      profil anggota\nproyek <nama>   detail proyek\nbuka <bagian>   about, tim, skill, proyek, kontak\ntema <warna>    '+Object.keys(TEMA).join(', ')+'\ngit log         riwayat proyek\nlogo            putar ulang intro\nclear           bersihkan layar'),
+ help:()=>cetak('whoami          siapa kami\nls              isi folder ini\ncat <nama>      profil anggota\nproyek <nama>   detail proyek\nbuka <bagian>   about, tim, skill, proyek, kontak\ntema <warna>    '+Object.keys(TEMA).join(', ')+'\narti            makna nama FLIKER\ngit log         riwayat proyek\nlogo            putar ulang intro\nclear           bersihkan layar'),
  whoami:()=>{cetak('FLIKER = '+TIM.map(t=>t.gaya).join(' + '),'#9c9c9c');TIM.forEach(t=>cetak(t.nama.padEnd(8)+t.role,t.c))},
+ arti:()=>ARTI.forEach(([h,k,a,c])=>cetak(h+' = '+k.padEnd(12)+a,c)),
  ls:()=>cetak(TIM.map(t=>t.nama.toLowerCase()+'.txt').join('  ')+'\nproyek/  README.md','#7d7d7d'),
- cat:a=>{if(/^readme/i.test(a))return cetak('Tekan Enter, ide jadi nyata.');const t=a&&cari(TIM,a);if(!t)return cetak('cat: '+(a||'nama file')+' tidak ada. Coba cat fatih','#bdbdbd');cetak((t.lengkap||t.nama)+', '+t.role,t.c);cetak(t.desk+'\nKeahlian: '+t.ahli.join(', '))},
+ cat:a=>{if(/^readme/i.test(a))return cetak('FLIKER, The Solid Team\nTogether We Rise, Together We Shine.');const t=a&&cari(TIM,a);if(!t)return cetak('cat: '+(a||'nama file')+' tidak ada. Coba cat fatih','#bdbdbd');cetak((t.lengkap||t.nama)+', '+t.role,t.c);cetak(t.desk+'\nKeahlian: '+t.ahli.join(', '))},
  proyek:a=>{const p=a&&cari(PROYEK,a);if(!p)return PROYEK.forEach(p=>cetak(p.nama+': '+(p.status.toLowerCase()||'detail menyusul')));cetak(p.nama+(p.status?' ('+p.status+')':''),'#9c9c9c');cetak(p.desk+'\n'+p.tech.join(', '))},
  buka:a=>{const b=BAG[a]||(TIM.some(t=>t.nama.toLowerCase()===a)&&a);if(!b)return cetak('Bagian yang ada: about, tim, skill, proyek, kontak','#bdbdbd');cetak('Membuka '+a);ke(b)},
  tema:a=>cetak(tema(a)?'Set keycap diganti ke '+a:'Pilihan: '+Object.keys(TEMA).join(', '),'#9c9c9c'),
