@@ -17,7 +17,7 @@ Hampir semua isi ada di `js/1-data.js`:
 - `TIM`: nama, peran, deskripsi, keahlian, foto, dan link tiap anggota. Link `null` tidak ditampilkan, link `''` tampil sebagai "menyusul".
 - `ARTI`: huruf, kata, dan arti nama FLIKER.
 - `SKILL` dan `CUPLIKAN`: tombol di Our skills dan kode yang muncul saat ditekan.
-- `PROYEK`: daftar proyek. `jenis` berisi `Kolaborasi` atau `Individu`, `oleh` berisi nama anggota. Screenshot ditulis di `img`, misalnya `[['img/foto.jpg','keterangan']]`.
+- `PROYEK`: daftar proyek. `jenis` berisi `Kolaborasi` atau `Individu`, `oleh` berisi nama anggota. Screenshot ditulis di `img`, misalnya `[['img/foto.jpg','keterangan']]`. Video ditulis di `video`, contohnya ada di Robot ekspresif.
 
 Tagline, teks About us, dan judul halaman ada di `index.html`.
 
@@ -34,7 +34,9 @@ Tagline, teks About us, dan judul halaman ada di `index.html`.
 | `js/5-interaksi.js` | Terminal, logo partikel, senter kode, keahlian |
 | `js/6-efek.js` | Percikan kursor, tipografi berjalan, panel anggota |
 | `js/7-keyboard-3d.js` | Keyboard 3D |
+| `js/8-video.js` | Cuplikan dan pemutar video proyek |
 | `js/three.min.js` | Pustaka Three.js r128 |
-| `img/` | Screenshot proyek |
+| `img/` | Screenshot dan sampul video |
+| `video/` | Video robot dan drone, `-klip` untuk cuplikan di kartu |
 
 Urutan file JavaScript di `index.html` jangan diubah, karena file belakang memakai isi file depan.

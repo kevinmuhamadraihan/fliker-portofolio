@@ -58,7 +58,7 @@
 <div class="sub" id="sub" role="group" aria-label="Pilih anggota" hidden></div>
 <div class="grid" id="grid"></div>
 <p id="kosong" hidden></p>
-<p class="note">Proyek yang belum punya screenshot masih memakai ilustrasi.</p>
+<p class="note">Proyek yang belum punya screenshot masih memakai ilustrasi. Video robot dan drone adalah konsep 3D.</p>
 </div></section>
 
 <section class="band contact" id="contact"><div class="in">
@@ -66,6 +66,7 @@
 <form id="form"><label for="nama">Nama<input id="nama" name="nama" autocomplete="name" required></label><label for="surel">Email<input id="surel" name="surel" type="email" autocomplete="email" required></label><label for="pesan">Pesan<textarea id="pesan" name="pesan" required></textarea></label><button class="cap" type="submit" id="kirim">Salin pesan</button><p id="sent" role="status"></p></form>
 </div></section>
 </main>
+<dialog id="bioskop" aria-labelledby="bjudul"><div class="bar"><i style="--c:#ff6553"></i><i style="--c:#6e6e6e"></i><i style="--c:#6e6e6e"></i><span id="bjudul"></span><button id="btutup">Tutup</button></div><video id="bvideo" controls playsinline preload="none"></video></dialog>
 <footer><div class="in"><div class="huge" id="huge" aria-hidden="true">FLIKER</div><div class="end"><span><b>The Solid Team.</b> Fatih, Luthfi, Kevin, dan Rega</span><a href="#home">Kembali ke atas</a></div></div></footer>
 
 <script src="js/1-data.js"></script>
@@ -76,5 +77,6 @@
 <script src="js/6-efek.js"></script>
 <script src="js/three.min.js"></script>
 <script src="js/7-keyboard-3d.js"></script>
+<script src="js/8-video.js"></script>
 </body>
 </html>
