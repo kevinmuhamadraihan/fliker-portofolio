@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div id="boot" aria-hidden="true"><canvas id="warp"></canvas><p class="mono" id="bcmd"></p><div id="bword"><span style="--c:var(--f)"><b>F</b><i>atih</i></span><span style="--c:var(--l)"><b>L</b><i>uthf</i><b>I</b></span><span style="--c:var(--k)"><b>KE</b><i>vin</i></span><span style="--c:var(--r)"><b>R</b><i>ega</i></span></div><p id="btag">Together We Rise, Together We Shine.</p><small>Ketuk untuk melewati</small></div>
-<canvas id="pix" aria-hidden="true"></canvas><div id="bars" aria-hidden="true"><i style="--c:var(--f)">F</i><i style="--c:var(--l)">L</i><i style="--c:var(--l)">I</i><i style="--c:var(--k)">K</i><i style="--c:var(--k)">E</i><i style="--c:var(--r)">R</i></div>
+<div id="boot" aria-hidden="true"><div id="tirai"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas id="warp"></canvas><div id="babak"></div><p class="mono" id="bcmd"></p><div id="bword"><span style="--c:var(--f)"><b>F</b><i>atih</i></span><span style="--c:var(--l)"><b>L</b><i>uthf</i><b>I</b></span><span style="--c:var(--k)"><b>KE</b><i>vin</i></span><span style="--c:var(--r)"><b>R</b><i>ega</i></span></div><p id="btag">Together We Rise, Together We Shine.</p><small>Ketuk untuk melewati</small></div>
+<div id="tv" aria-hidden="true"><i></i><i></i><b></b></div><canvas id="pix" aria-hidden="true"></canvas><div id="bars" aria-hidden="true"><i style="--c:var(--f)">F</i><i style="--c:var(--l)">L</i><i style="--c:var(--l)">I</i><i style="--c:var(--k)">K</i><i style="--c:var(--k)">E</i><i style="--c:var(--r)">R</i></div>
 
-<header class="nav"><div class="in"><b><a href="#home">FLIKER</a></b><nav aria-label="Navigasi utama"><a href="#home">Home</a><a href="#about">About us</a><a href="#team">Our team</a><a href="#skills">Our skills</a><a href="#projects">Our projects</a><a href="#contact">Contact us</a></nav></div><div id="maju"></div></header>
+<header class="nav"><div class="in"><b><a href="#home">FLIKER</a></b><button id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><nav id="menu" aria-label="Navigasi utama"><a href="#home">Home</a><a href="#about">About us</a><a href="#team">Our team</a><a href="#skills">Our skills</a><a href="#projects">Our projects</a><a href="#contact">Contact us</a><p class="mtag">Together We Rise,<br>Together We Shine.</p></nav></div><div id="maju"></div></header>
 <main>
 <section id="home">
 <div class="pin" id="pin"><div class="hero" id="hero">
@@ -67,7 +67,7 @@
 </div></section>
 </main>
 <dialog id="bioskop" aria-labelledby="bjudul"><div class="bar"><i style="--c:#ff6553"></i><i style="--c:#6e6e6e"></i><i style="--c:#6e6e6e"></i><span id="bjudul"></span><button id="btutup">Tutup</button></div><video id="bvideo" controls playsinline preload="none"></video></dialog>
-<footer><div class="in"><div class="huge" id="huge" aria-hidden="true">FLIKER</div><div class="end"><span><b>The Solid Team.</b> Fatih, Luthfi, Kevin, dan Rega</span><a href="#home">Kembali ke atas</a></div></div></footer>
+<footer id="outro"><canvas id="langit" aria-hidden="true"></canvas><div class="in"><ul id="kredit" aria-label="Tim FLIKER"></ul><div class="huge" id="huge" aria-hidden="true"></div><p id="penutup">Together We Rise, Together We Shine.</p><p class="pamit">Sampai jumpa.</p><div class="end"><b>FLIKER, The Solid Team</b><div><button class="cap" id="lampu">Matikan lampu</button><a class="cap" href="#home" data-tv>Kembali ke atas</a></div></div></div></footer>
 
 <script src="js/1-data.js"></script>
 <script src="js/2-gerak.js"></script>
