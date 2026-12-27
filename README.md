@@ -34,7 +34,7 @@ Tagline, teks About us, dan judul halaman ada di `index.html`.
 | `js/5-interaksi.js` | Menu burger, terminal, outro, logo partikel, senter kode, keahlian |
 | `js/6-efek.js` | Percikan kursor, tipografi berjalan, panel anggota |
 | `js/7-keyboard-3d.js` | Keyboard 3D |
-| `js/8-video.js` | Cuplikan dan pemutar video proyek |
+| `js/8-video.js` | Permainan Basmi bug, teks yang menyala saat digulir, dan pemutar video proyek |
 | `js/three.min.js` | Pustaka Three.js r128 |
 | `img/` | Screenshot dan sampul video |
 | `video/` | Video robot dan drone, `-klip` untuk cuplikan di kartu |

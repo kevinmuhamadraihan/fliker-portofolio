@@ -92,8 +92,9 @@ const out=el('tout'),tin=el('tin'),his=[];let hi=0;
 const cetak=(s,c)=>{const p=document.createElement('div');p.textContent=s;if(c)p.style.color=c;out.append(p);out.scrollTop=out.scrollHeight;return p};
 const cari=(L,n)=>L.find(x=>[x.nama,x.lengkap||x.nama].some(y=>y.toLowerCase().replace(/\s/g,'').startsWith(n.replace(/[\s.]|txt/g,'')))),BAG={home:'home',about:'about',tim:'team',team:'team',skill:'skills',skills:'skills',proyek:'projects',projects:'projects',kontak:'contact',contact:'contact'};
 const CMD={
- help:()=>cetak('whoami          siapa kami\nls              isi folder ini\ncat <nama>      profil anggota\nproyek <nama>   detail proyek\nbuka <bagian>   about, tim, skill, proyek, kontak\ntema <warna>    '+Object.keys(TEMA).join(', ')+'\narti            makna nama FLIKER\ngit log         riwayat proyek\nlogo            putar ulang intro\nclear           bersihkan layar'),
+ help:()=>cetak('whoami          siapa kami\nls              isi folder ini\ncat <nama>      profil anggota\nproyek <nama>   detail proyek\nbuka <bagian>   about, tim, skill, proyek, kontak\ntema <warna>    '+Object.keys(TEMA).join(', ')+'\narti            makna nama FLIKER\nmain            basmi bug 20 detik\ngit log         riwayat proyek\nlogo            putar ulang intro\nclear           bersihkan layar'),
  whoami:()=>{cetak('FLIKER = '+TIM.map(t=>t.gaya).join(' + '),'#9c9c9c');TIM.forEach(t=>cetak(t.nama.padEnd(8)+t.role,t.c))},
+ main:()=>{cetak('Membuka permainan');ke('permainan')},
  arti:()=>ARTI.forEach(([h,k,a,c])=>cetak(h+' = '+k.padEnd(12)+a,c)),
  ls:()=>cetak(TIM.map(t=>t.nama.toLowerCase()+'.txt').join('  ')+'\nproyek/  README.md','#7d7d7d'),
  cat:a=>{if(/^readme/i.test(a))return cetak('FLIKER, The Solid Team\nTogether We Rise, Together We Shine.');const t=a&&cari(TIM,a);if(!t)return cetak('cat: '+(a||'nama file')+' tidak ada. Coba cat fatih','#bdbdbd');cetak((t.lengkap||t.nama)+', '+t.role,t.c);cetak(t.desk+'\nKeahlian: '+t.ahli.join(', '))},

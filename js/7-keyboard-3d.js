@@ -15,7 +15,7 @@ addEventListener('keydown',e=>{if(!heroSeen||e.repeat||e.ctrlKey||e.metaKey||e.a
 
 const start=()=>{
  const T=THREE, R=new T.WebGLRenderer({antialias:true,alpha:true});
- R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+ const kasar=matchMedia('(pointer:coarse)').matches;R.setPixelRatio(Math.min(devicePixelRatio,kasar?1.6:2));R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
  const cv=R.domElement;cv.setAttribute('aria-hidden','true');stage.prepend(cv);
  const S=new T.Scene(),cam=new T.PerspectiveCamera(27,1,.1,60),G=new T.Group();S.add(G);
  const col=h=>new T.Color(h).convertSRGBToLinear();
@@ -85,12 +85,14 @@ const start=()=>{
  const gl=Array.from({length:6},()=>{const m=new T.Mesh(new T.RingGeometry(.9,1,72),new T.MeshBasicMaterial({transparent:true,side:T.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.visible=false;G.add(m);return{m,u:9}});let ig=0;
  const gelang=k=>{for(let n=0;n<2;n++){const g=gl[ig++%6],p=keys[k].g.position;g.u=-n*.14;g.m.position.set(p.x,.13+bk0*.5,p.z);g.m.material.color.copy(col(keys[k].c))}},majuGelang=dt=>{for(const g of gl){if(g.u>1)continue;g.u+=dt*1.5;const p=halus(g.u);g.m.visible=g.u>0&&g.u<1;g.m.scale.setScalar(.35+p*3.1);g.m.material.opacity=(1-p)*.9}};
  let tx=0,ty=0,cx=0,cy=0,run=0,vis=true,last=0,t0=calm?-1e9:Infinity,put=0,vp=0,tarik=null,geser=0;const Y0=-.42;
+ let tingkat=0,jd=0,jf=0,tp=0;const ringankan=()=>{tingkat++;if(tingkat===1){R.setPixelRatio(1);sun.castShadow=false}else{R.setPixelRatio(.8);apung.forEach(o=>o.g.scale.setScalar(0));document.documentElement.classList.add('ringan')}size()};
  const pantul=q=>{const n=7.5625,d=2.75;return q<1/d?n*q*q:q<2/d?n*(q-=1.5/d)*q+.75:q<2.5/d?n*(q-=2.25/d)*q+.9375:n*(q-=2.625/d)*q+.984375};
  const frame=now=>{G.rotation.set(cy*.06,Y0+cx*.18+put+bk0*.95,0);G.position.y=-bk0*.35;const j=now-t0,ks=jepit(j/650),bk=ks<=0?0:1+2.7*(ks-1)**3+1.7*(ks-1)**2;dasar.scale.setScalar(Math.max(.001,bk));
   Object.values(keys).forEach((k,i)=>{const q=jepit((j-300-i*130)/900);k.g.visible=q>0;k.g.position.y=k.y+(1-pantul(q))*4.2+bk0*(1.75+i*.07);k.bx??=k.g.position.x;k.bz??=k.g.position.z;k.g.position.x=k.bx*(1+bk0*.24);k.g.position.z=k.bz*(1+bk0*.24);k.n.position.y=.1+bk0*.44;k.g.rotation.set((1-q)*1.6*(i%2?1:-1),0,(1-q)*1.1)});
-  for(const o of apung){const q=halus((j-900-o.i*110)/700),t=now/1000;o.g.visible=q>0;o.g.scale.setScalar(.5*Math.max(.001,q));o.g.position.set(o.x*(1+bk0*.3)+cx*.12*(o.i%2?1:-1),o.y+(calm?0:Math.sin(t*1.1+o.i*1.7)*.12),o.z*(1+bk0*.3));o.g.rotation.set(.25+Math.sin(t*.7+o.i)*.22,-.3+Math.sin(t*.5+o.i*2)*.3+o.a,Math.cos(t*.6+o.i)*.18)}
+  if(tingkat<2)for(const o of apung){const q=halus((j-900-o.i*110)/700),t=now/1000;o.g.visible=q>0;o.g.scale.setScalar(.5*Math.max(.001,q));o.g.position.set(o.x*(1+bk0*.3)+cx*.12*(o.i%2?1:-1),o.y+(calm?0:Math.sin(t*1.1+o.i*1.7)*.12),o.z*(1+bk0*.3));o.g.rotation.set(.25+Math.sin(t*.7+o.i)*.22,-.3+Math.sin(t*.5+o.i*2)*.3+o.a,Math.cos(t*.6+o.i)*.18)}
   lapis();sinar(calm?0:now/1000);const ce=.92-bk0*.36,cr=cd*(1+bk0*.3);cam.position.set(0,Math.sin(ce)*cr,Math.cos(ce)*cr);cam.lookAt(0,-.05+bk0*.72,cz);R.render(S,cam)};
  const tick=now=>{const dt=Math.min(.032,(now-last)/1000||.016);last=now;cx+=(tx-cx)*Math.min(1,dt*6);cy+=(ty-cy)*Math.min(1,dt*6);if(!tarik){put+=vp*dt;vp*=Math.exp(-dt*3);put+=(Math.round(put/6.2832)*6.2832-put)*Math.min(1,dt*1.6)}
+  if(vis&&!document.hidden&&el('boot').hidden&&!pindah&&now-t0>2500&&tingkat<2){if(tp&&now-tp<700){jd+=now-tp;jf++}tp=now;if(jd>2600&&jf>4){const r=jd/jf;jd=jf=0;if(r>27)ringankan()}}else tp=0;
   let busy=!calm||Math.abs(put)>.002;for(const id in keys){const k=keys[id];if(k.down&&now>k.down)k.down=0;const to=k.down?0:k.to;for(let i=0;i<4;i++){const h=dt/4;k.v+=((to-k.y)*900-k.v*(k.down?52:26))*h;k.y+=k.v*h}if(Math.abs(k.v)>.002||Math.abs(to-k.y)>.0005||k.down)busy=true}
   for(const o of apung){o.a+=o.w*dt;o.w*=Math.exp(-dt*1.6)}
   hitungBongkar(dt);majuGelang(dt);for(const c of cip)if(c.u>0){c.u-=dt;c.v.y-=9.5*dt;c.m.position.addScaledVector(c.v,dt);if(c.m.position.y<-.38){c.m.position.y=-.38;c.v.y*=-.4;c.v.x*=.7;c.v.z*=.7}c.m.rotation.x+=dt*7;c.m.rotation.z+=dt*5;c.m.scale.setScalar(Math.min(1,c.u*2));if(c.u<=0)c.m.visible=false}
