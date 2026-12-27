@@ -28,12 +28,12 @@ Tagline, teks About us, dan judul halaman ada di `index.html`.
 | `index.html` | Kerangka halaman |
 | `css/style.css` | Semua tampilan |
 | `js/1-data.js` | Data tim dan proyek |
-| `js/2-gerak.js` | Intro, transisi antarbagian, warna aksen |
+| `js/2-gerak.js` | Film pembuka, transisi antarbagian, warna aksen |
 | `js/3-isi-halaman.js` | Menyusun data jadi tampilan, menu proyek, formulir |
 | `js/4-animasi-anggota.js` | Animasi khusus tiap anggota |
-| `js/5-interaksi.js` | Menu burger, terminal, outro, logo partikel, senter kode, keahlian |
+| `js/5-interaksi.js` | Menu burger, terminal, penutup laptop, outro, logo partikel, keahlian |
 | `js/6-efek.js` | Percikan kursor, tipografi berjalan, panel anggota |
-| `js/7-keyboard-3d.js` | Keyboard 3D |
+| `js/7-keyboard-3d.js` | Keyboard 3D dan kamera film pembuka |
 | `js/8-video.js` | Permainan Basmi bug, teks yang menyala saat digulir, dan pemutar video proyek |
 | `js/three.min.js` | Pustaka Three.js r128 |
 | `img/` | Screenshot dan sampul video |
